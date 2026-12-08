@@ -11,7 +11,7 @@ Spring Boot aplikace v aktuální verzi s H2 in-memory databází a Spring Data 
 ## Endpointy
 - Uživatel: přihlášení a odhlášení. Registrace, editace a mazání uživatele se neřeší.
 - Film: přidání, editace, odebrání.
-- Film: list s filtrováním, řazením a stránkováním. Parametry: `contains-pattern` (podřetězec v názvu filmu), `sort-column`, `page-index`, `page-size`.
+- Film: list s filtrováním, řazením a stránkováním. Parametry: `contains-pattern` (podřetězec v názvu filmu), `sort-column` (id, title, releaseYear, addedAt, addedBy, rating), `sort-direction` (asc/desc, výchozí asc), `page-index` (číslováno od 0), `page-size` (1-100, výchozí 10). Odpověď: `{items, pageIndex, pageSize, totalItems, totalPages}`. Chyby mají jednotný tvar `{status, code, message, fieldErrors}`.
 
 ## Security
 - Autentizace a autorizace přes JWT jako double submit cookie.
@@ -59,37 +59,37 @@ Kroky se provádějí postupně a každý lze zadat samostatně. Po dokončení 
 
 ## Backend (be-springboot)
 
-- [ ] **B1. Závislosti a konfigurace**
+- [x] **B1. Závislosti a konfigurace**
   - Cíl: projekt má vše potřebné pro JPA, H2 a JWT a konfiguruje se jen přes application.properties.
   - Popis: přidat do pom.xml `spring-boot-starter-data-jpa`, H2 a knihovnu pro JWT (např. jjwt). V application.properties nastavit H2 in-memory, port, platnost JWT (výchozí 15 minut), tajný klíč JWT, povolené originy pro CORS, název cookie a login + heslo speciálního přihlašovacího uživatele. Žádné .env soubory.
   - Hotovo, když: aplikace startuje s H2 a hodnoty se načítají přes `@ConfigurationProperties`.
 
-- [ ] **B2. Entity a repository**
+- [x] **B2. Entity a repository**
   - Cíl: model AppUser a Movie uložený v H2.
   - Popis: AppUser (id, login unikátní, passwordHash). Movie (id, název, rok vydání, datum přidání, odkaz na AppUser jako "kdo přidal", rating 0-5). Spring Data JPA repository pro obě entity.
   - Hotovo, když: entity se vytvoří v H2 a repository projdou testem uložení a načtení.
 
-- [ ] **B3. Dummy data**
+- [x] **B3. Dummy data**
   - Cíl: při startu je v databázi použitelná sada dat.
   - Popis: initializer vytvoří speciálního uživatele z application.properties (heslo uložené jako hash, např. BCrypt), několik dalších dummy uživatelů a desítky filmů (aby šlo ukázat stránkování a filtrování) s různými přidavateli a ratingy.
   - Hotovo, když: po startu je v H2 speciální uživatel a dummy filmy.
 
-- [ ] **B4. Security: JWT double submit cookie**
+- [x] **B4. Security: JWT double submit cookie**
   - Cíl: přihlášení, odhlášení a ochrana endpointů.
   - Popis: `POST /api/auth/login` ověří login a heslo, vydá JWT a nastaví ho do čitelné (ne-HttpOnly) cookie. `POST /api/auth/logout` cookie smaže. Filtr u chráněných endpointů vyžaduje shodu JWT v cookie a v hlavičce `Authorization: Bearer`, ověří podpis a expiraci a nastaví autentizaci. Bez role. Bezstavová session. Zakázat výchozí CSRF a formulářové přihlášení Spring Security, protože ochranu zajišťuje double submit.
   - Hotovo, když: bez shody cookie a hlavičky nebo po expiraci vrací chráněný endpoint 401, po přihlášení 200.
 
-- [ ] **B5. CORS**
+- [x] **B5. CORS**
   - Cíl: frontendy z jiných originů mohou volat backend s cookie.
   - Popis: CORS konfigurace s originy z application.properties, `allowCredentials`, povolené metody a hlavičky včetně `Authorization`.
   - Hotovo, když: preflight požadavek z povoleného originu projde a z nepovoleného ne.
 
-- [ ] **B6. Filmy: CRUD a list**
+- [x] **B6. Filmy: CRUD a list**
   - Cíl: API pro práci s filmy.
   - Popis: DTO a validace (rating 0-5, název povinný, rok rozumný). `POST`, `PUT`, `DELETE` a `GET` jedné položky na `/api/movies`. List `GET /api/movies` s parametry `contains-pattern` (podřetězec v názvu, bez ohledu na velikost písmen), `sort-column` (povolený seznam sloupců), `page-index`, `page-size`; odpověď obsahuje položky a metadata stránkování (celkový počet, počet stránek). Při přidání se nastaví datum přidání a přidavatel podle přihlášeného uživatele. Jednotná chybová odpověď (404, 400, 401).
   - Hotovo, když: všechny operace fungují a mají testy včetně filtrování, řazení a stránkování.
 
-- [ ] **B7. Testy a dokumentace běhu**
+- [x] **B7. Testy a dokumentace běhu**
   - Cíl: backend je ověřený a popsaný.
   - Popis: integrační testy přihlášení, odhlášení, expirace a ochrany endpointů (MockMvc). Aktualizovat CLAUDE.md o příkazy a architekturu.
   - Hotovo, když: `./mvnw verify` projde.
