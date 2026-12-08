@@ -184,7 +184,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: vedle každé komponenty vytvořit `<název>.component.plain.txt` s funkčně ekvivalentním kódem (nativní HTML prvky a vlastní CSS). Soubory nejsou součástí buildu ani routingu a není třeba je renderovat. Při změně komponenty je aktualizovat.
   - Hotovo, když: každá komponenta s Material prvky má svůj `.plain.txt`.
 
-- [ ] **A6. Dokončení Angular**
+- [x] **A6. Dokončení Angular**
   - Cíl: ověřený a popsaný projekt.
   - Popis: povinné testy ve dvou úrovních (testovací nástroj, který generuje aktuální `ng new`; HTTP přes `HttpTestingController`), lint, README podle požadavků v části "README frontendů" (včetně architektury a vysvětlení `.plain.txt`).
     - Úroveň 1, datová a auth vrstva: čtení JWT z cookie a hlavička `Authorization` (interceptor), automatické odhlášení po expiraci (fake timery), reakce na 401, sestavení parametrů listu (`contains-pattern`, `sort-column`, `page-index`, `page-size`).
