@@ -145,7 +145,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: vlastní CSS, komponenty přihlašovací formulář, layout s odhlášením, tabulka filmů, hledání, stránkování, jeden formulář pro přidání i editaci, potvrzovací dialog mazání. Definovat společné rozhraní komponent, které pak implementuje i MUI.
   - Hotovo, když: všechny funkce z části "Frontendy - obecně" fungují na `/plain`.
 
-- [ ] **R5. UI /mui**
+- [x] **R5. UI /mui**
   - Cíl: stejné stránky a funkce s MUI.
   - Popis: implementovat stejná rozhraní komponent z `ui/mui` (MUI Table, TextField, Dialog, Pagination, AppBar), stránky sdílené nebo jen přepnuté podle větve routeru. Styly obou větví se nesmí ovlivňovat.
   - Hotovo, když: všechny funkce fungují na `/mui` a vzhled `/plain` je beze změny.

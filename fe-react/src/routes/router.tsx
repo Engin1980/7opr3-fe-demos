@@ -16,6 +16,7 @@ import {
 import type { AuthApi } from '../services/auth/AuthContext'
 import { loadKit } from '../ui/loadKit'
 import { isUiVariant } from '../ui/variants'
+import { RouteError } from './RouteError'
 import { UiShell } from './UiShell'
 
 /** Kontext routeru: guardy podle něj rozhodují, zda je uživatel přihlášen. */
@@ -119,6 +120,7 @@ const routeTree = rootRoute.addChildren([
 export const router = createRouter({
   routeTree,
   context: { auth: undefined! }, // doplní se v App přes <RouterProvider context=...>
+  defaultErrorComponent: RouteError,
 })
 
 declare module '@tanstack/react-router' {
