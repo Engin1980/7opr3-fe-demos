@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { AppLayoutComponent } from '../components/app-layout.component';
 import { ConfirmDialogComponent, ConfirmDialogData } from '../components/confirm-dialog.component';
@@ -34,12 +34,14 @@ import { NotificationService } from '../services/notification.service';
     MovieTableComponent,
     PagerComponent,
     MatButtonModule,
+    RouterLink,
   ],
   template: `
     <app-layout title="Filmy" [userLogin]="auth.user()?.login ?? null" (logout)="auth.logout().subscribe()">
       <div class="toolbar">
         <app-search-box label="Hledat v názvu" [(value)]="searchText" />
         <button mat-flat-button type="button" (click)="openForm(null)">Přidat film</button>
+        <a routerLink="/counter">Counter</a>
       </div>
 
       <app-movie-table

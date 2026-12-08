@@ -163,3 +163,17 @@ test.describe('filmy: přidání, úprava a smazání', () => {
     await expect(page.getByText('Žádné filmy neodpovídají hledání.')).toBeVisible()
   })
 })
+
+test.describe('stránka Counter', () => {
+  test('z hlavní stránky vede odkaz na čítač, tlačítko zvyšuje číslo o jedna', async ({ page }) => {
+    await login(page)
+    await page.getByRole('link', { name: 'Counter' }).click()
+    await expect(page).toHaveURL(/counter/)
+
+    const value = page.getByTestId('counter-value')
+    await expect(value).toHaveText('0')
+    await page.getByRole('button', { name: 'Zvýšit o 1' }).click()
+    await page.getByRole('button', { name: 'Zvýšit o 1' }).click()
+    await expect(value).toHaveText('2')
+  })
+})

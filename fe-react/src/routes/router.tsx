@@ -5,6 +5,7 @@ import {
   createRouter,
   redirect,
 } from '@tanstack/react-router'
+import { CounterPage } from '../pages/CounterPage'
 import { LoginPage } from '../pages/LoginPage'
 import { MoviesPage } from '../pages/MoviesPage'
 import {
@@ -112,9 +113,16 @@ const moviesRoute = createRoute({
   component: MoviesPage,
 })
 
+/** Veřejná stránka bez přihlášení a bez volání backendu. */
+const counterRoute = createRoute({
+  getParentRoute: () => uiRoute,
+  path: 'counter',
+  component: CounterPage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  uiRoute.addChildren([uiIndexRoute, loginRoute, moviesRoute]),
+  uiRoute.addChildren([uiIndexRoute, loginRoute, moviesRoute, counterRoute]),
 ])
 
 export const router = createRouter({

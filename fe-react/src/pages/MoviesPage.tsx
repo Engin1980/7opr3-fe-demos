@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getRouteApi } from '@tanstack/react-router'
+import { Link, getRouteApi } from '@tanstack/react-router'
 import { useDebouncedValue } from '../lib/useDebouncedValue'
 import { ApiError, errorMessage } from '../model/apiError'
 import {
@@ -24,6 +24,7 @@ type FormState = { movie: Movie | null } | null
 
 export function MoviesPage() {
   const ui = useUi()
+  const { ui: variant = 'plain' } = route.useParams()
   const { user, logout } = useAuth()
   const { notify } = useNotifications()
   const navigate = route.useNavigate()
@@ -123,7 +124,14 @@ export function MoviesPage() {
       title="Filmy"
       userLogin={user?.login ?? null}
       onLogout={() => void logout()}
-      headerExtra={<VariantSwitch page="movies" />}
+      headerExtra={
+        <>
+          <Link to="/$ui/counter" params={{ ui: variant }}>
+            Counter
+          </Link>{' '}
+          <VariantSwitch page="movies" />
+        </>
+      }
     >
       <ToolbarRow>
         <ui.SearchBox label="Hledat v názvu" value={searchText} onChange={setSearchText} />

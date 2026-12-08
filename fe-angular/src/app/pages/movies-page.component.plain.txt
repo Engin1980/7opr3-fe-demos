@@ -5,7 +5,7 @@
 // Zbytek (URL parametry, rxResource, debounce hledání, mazání poslední položky stránky) je beze změny.
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { AppLayoutComponent } from '../components/app-layout.component';
 import { ConfirmDialogComponent } from '../components/confirm-dialog.component';
@@ -35,12 +35,14 @@ import { NotificationService } from '../services/notification.service';
     PagerComponent,
     MovieFormDialogComponent,
     ConfirmDialogComponent,
+    RouterLink,
   ],
   template: `
     <app-layout title="Filmy" [userLogin]="auth.user()?.login ?? null" (logout)="auth.logout().subscribe()">
       <div class="toolbar">
         <app-search-box label="Hledat v názvu" [(value)]="searchText" />
         <button type="button" class="btn btn-primary" (click)="openForm(null)">Přidat film</button>
+        <a routerLink="/counter">Counter</a>
       </div>
 
       <app-movie-table

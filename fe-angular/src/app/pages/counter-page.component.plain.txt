@@ -1,0 +1,25 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní counter-page.component.ts, ale bez Angular Material
+// (MatButton nahrazen <button class="btn btn-primary">).
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AppLayoutComponent } from '../components/app-layout.component';
+
+@Component({
+  selector: 'app-counter-page',
+  imports: [AppLayoutComponent, RouterLink],
+  template: `
+    <app-layout title="Counter">
+      <p>Aktuální hodnota: <strong data-testid="counter-value">{{ count() }}</strong></p>
+      <button type="button" class="btn btn-primary" (click)="increment()">Zvýšit o 1</button>
+      <p><a routerLink="/movies">Zpět na filmy</a></p>
+    </app-layout>
+  `,
+})
+export class CounterPageComponent {
+  protected readonly count = signal(0);
+
+  protected increment(): void {
+    this.count.update((n) => n + 1);
+  }
+}
