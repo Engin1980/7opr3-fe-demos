@@ -140,7 +140,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: typy, hooky `useMovies` (parametry hledání, řazení, stránkování), `useSaveMovie` (přidání i editace), `useDeleteMovie`, invalidace cache.
   - Hotovo, když: hooky fungují proti běžícímu backendu.
 
-- [ ] **R4. UI /plain**
+- [x] **R4. UI /plain**
   - Cíl: kompletní aplikace bez UI knihovny.
   - Popis: vlastní CSS, komponenty přihlašovací formulář, layout s odhlášením, tabulka filmů, hledání, stránkování, jeden formulář pro přidání i editaci, potvrzovací dialog mazání. Definovat společné rozhraní komponent, které pak implementuje i MUI.
   - Hotovo, když: všechny funkce z části "Frontendy - obecně" fungují na `/plain`.

@@ -1,0 +1,253 @@
+/* Styly varianty "plain". Vše je omezeno na .plain-ui, takže se nemíchají s variantou MUI. */
+.plain-ui {
+  --p-bg: #f5f6f8;
+  --p-surface: #fff;
+  --p-text: #1f2430;
+  --p-muted: #5f6877;
+  --p-border: #d5d9e0;
+  --p-primary: #2457d6;
+  --p-primary-text: #fff;
+  --p-danger: #c0392b;
+  --p-success: #1e7e4a;
+  --p-warning: #9a6700;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--p-text);
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.plain-ui *,
+.plain-ui *::before,
+.plain-ui *::after {
+  box-sizing: inherit;
+}
+
+/* Layout */
+.p-layout {
+  min-height: 100vh;
+  background: var(--p-bg);
+}
+.p-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--p-primary);
+  color: var(--p-primary-text);
+}
+.p-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  flex: 1;
+}
+.p-header a {
+  color: inherit;
+}
+.p-main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Prvky formuláře */
+.p-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+.p-field label {
+  font-weight: 600;
+}
+.p-input {
+  font: inherit;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--p-border);
+  border-radius: 6px;
+  background: var(--p-surface);
+  color: inherit;
+}
+.p-input:focus-visible,
+.p-btn:focus-visible,
+.p-sort:focus-visible {
+  outline: 2px solid var(--p-primary);
+  outline-offset: 2px;
+}
+.p-input[aria-invalid='true'] {
+  border-color: var(--p-danger);
+}
+.p-error {
+  color: var(--p-danger);
+  font-size: 0.875rem;
+}
+
+/* Tlačítka */
+.p-btn {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--p-border);
+  background: var(--p-surface);
+  color: var(--p-text);
+  cursor: pointer;
+}
+.p-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.p-btn-primary {
+  background: var(--p-primary);
+  border-color: var(--p-primary);
+  color: var(--p-primary-text);
+}
+.p-btn-danger {
+  background: var(--p-danger);
+  border-color: var(--p-danger);
+  color: #fff;
+}
+.p-btn-small {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+/* Přihlášení */
+.p-login {
+  max-width: 22rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+}
+.p-login h2 {
+  margin-top: 0;
+}
+
+/* Tabulka */
+.p-table-wrap {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.p-table-wrap[aria-busy='true'] {
+  opacity: 0.6;
+}
+.p-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.p-table th,
+.p-table td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--p-border);
+}
+.p-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.p-sort {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.p-actions {
+  display: flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.p-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--p-muted);
+}
+
+/* Panel nástrojů a stránkování */
+.p-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.p-toolbar .p-field {
+  margin: 0;
+  flex: 1;
+  min-width: 12rem;
+}
+.p-pager {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  color: var(--p-muted);
+}
+
+/* Dialog (nativní <dialog>: focus trap, Esc a zablokování pozadí zajišťuje prohlížeč) */
+.p-dialog {
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: min(28rem, 92vw);
+  color: var(--p-text);
+}
+.p-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.p-dialog h2 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+.p-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Notifikace */
+.p-notifications {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+.p-notification {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-left: 4px solid var(--p-primary);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  max-width: 24rem;
+}
+.p-notification-success {
+  border-left-color: var(--p-success);
+}
+.p-notification-warning {
+  border-left-color: var(--p-warning);
+}
+.p-notification-error {
+  border-left-color: var(--p-danger);
+}
+
+/* Text jen pro čtečky obrazovky (např. "Upravit <název filmu>") */
+.plain-ui .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
