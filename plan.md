@@ -135,7 +135,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: API klient s `credentials: 'include'` a hlavičkou `Authorization: Bearer` z cookie, auth kontext a hooky (`useAuth`), čtení expirace z JWT, časovač automatického odhlášení, reakce na 401, guard cest.
   - Hotovo, když: přihlášení, odhlášení a automatické odhlášení fungují bez UI knihovny (zatím v minimálním UI).
 
-- [ ] **R3. Hooky a model filmů**
+- [x] **R3. Hooky a model filmů**
   - Cíl: datová vrstva pro filmy.
   - Popis: typy, hooky `useMovies` (parametry hledání, řazení, stránkování), `useSaveMovie` (přidání i editace), `useDeleteMovie`, invalidace cache.
   - Hotovo, když: hooky fungují proti běžícímu backendu.

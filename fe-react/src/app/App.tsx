@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
 import { router } from '../routes/router'
+import { createQueryClient } from '../services/queryClient'
 import { AuthProvider } from '../services/auth/AuthProvider'
 import { useAuth } from '../services/auth/AuthContext'
 import { NotificationProvider } from '../services/notifications/NotificationProvider'
@@ -16,12 +18,15 @@ function RouterWithAuth() {
 }
 
 export function App() {
+  const [queryClient] = useState(createQueryClient)
   return (
     <GlobalErrorBoundary>
       <NotificationProvider>
-        <AuthProvider>
-          <RouterWithAuth />
-        </AuthProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <RouterWithAuth />
+          </AuthProvider>
+        </QueryClientProvider>
       </NotificationProvider>
     </GlobalErrorBoundary>
   )
