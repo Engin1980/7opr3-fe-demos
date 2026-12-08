@@ -11,4 +11,6 @@ export const env = {
   /** Adresa backendu bez koncového lomítka. */
   apiUrl: (import.meta.env.VITE_API_URL ?? 'http://localhost:8080').replace(/\/$/, ''),
   logLevel: parseLogLevel(import.meta.env.VITE_LOG_LEVEL),
+  /** Název cookie s JWT (musí odpovídat app.jwt.cookie-name v backendu). */
+  jwtCookieName: import.meta.env.VITE_JWT_COOKIE_NAME ?? 'JWT',
 }

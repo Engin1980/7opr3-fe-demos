@@ -130,7 +130,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: vite + React + TypeScript, TanStack Query a TanStack Router (nebo React Router), složky `model`, `api`, `services/hooks`, `ui/plain`, `ui/mui`, `pages`, `routes`. URL backendu v konfiguraci vite (env pro vite je u FE povolená, backend se jí netýká).
   - Hotovo, když: `npm run dev` zobrazí prázdnou aplikaci a routy `/plain` a `/mui`.
 
-- [ ] **R2. API klient a auth vrstva**
+- [x] **R2. API klient a auth vrstva**
   - Cíl: komunikace s backendem a správa přihlášení nezávislá na UI.
   - Popis: API klient s `credentials: 'include'` a hlavičkou `Authorization: Bearer` z cookie, auth kontext a hooky (`useAuth`), čtení expirace z JWT, časovač automatického odhlášení, reakce na 401, guard cest.
   - Hotovo, když: přihlášení, odhlášení a automatické odhlášení fungují bez UI knihovny (zatím v minimálním UI).
