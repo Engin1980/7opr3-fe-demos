@@ -164,7 +164,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: Angular (standalone komponenty) + Angular Material, složky `model`, `services`, `components` (sdílené), `pages`, `guards`, `interceptors`. URL backendu v environment souboru.
   - Hotovo, když: `ng serve` zobrazí kostru s Material tématem.
 
-- [ ] **A2. Auth vrstva**
+- [x] **A2. Auth vrstva**
   - Cíl: přihlášení a odhlášení nezávislé na UI.
   - Popis: HTTP interceptor (`withCredentials`, hlavička `Authorization: Bearer` z cookie), AuthService, čtení expirace z JWT, automatické odhlášení po expiraci, reakce na 401, route guard.
   - Hotovo, když: přihlášení, odhlášení a automatické odhlášení fungují.

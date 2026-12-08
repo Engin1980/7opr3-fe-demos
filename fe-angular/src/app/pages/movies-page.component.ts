@@ -1,8 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../services/auth.service';
 
-/** Dočasná stránka z kroku A1; nahradí ji seznam filmů. */
+/** DOČASNÁ chráněná stránka z kroku A2 (v A3/A4 ji nahradí seznam filmů). */
 @Component({
   selector: 'app-movies-page',
-  template: '<h1>Filmy</h1><p>Prázdná kostra aplikace.</p>',
+  template: `
+    <h1>Filmy</h1>
+    <p>Přihlášen: {{ auth.user()?.login }}, platnost do {{ auth.user()?.expiresAt?.toLocaleTimeString() }}</p>
+    <button type="button" (click)="auth.logout().subscribe()">Odhlásit</button>
+  `,
 })
-export class MoviesPageComponent {}
+export class MoviesPageComponent {
+  protected readonly auth = inject(AuthService);
+}
