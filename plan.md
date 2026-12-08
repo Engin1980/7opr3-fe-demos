@@ -159,7 +159,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
 
 ## Frontend Angular (fe-angular)
 
-- [ ] **A1. Založení projektu a architektura**
+- [x] **A1. Založení projektu a architektura**
   - Cíl: spustitelná kostra se stejným členěním jako React.
   - Popis: Angular (standalone komponenty) + Angular Material, složky `model`, `services`, `components` (sdílené), `pages`, `guards`, `interceptors`. URL backendu v environment souboru.
   - Hotovo, když: `ng serve` zobrazí kostru s Material tématem.
