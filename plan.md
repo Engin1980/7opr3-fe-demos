@@ -193,7 +193,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
 
 ## Závěr
 
-- [ ] **Z1. Celkové ověření**
+- [x] **Z1. Celkové ověření**
   - Cíl: všechny části spolupracují.
   - Popis: spustit backend a oba frontendy, ověřit přihlášení, expiraci, list s hledáním a stránkováním, přidání, editaci i smazání. Doplnit kořenové README s postupem spuštění a CLAUDE.md pro celý repozitář.
   - Hotovo, když: scénář projde v `fe-react` na `/plain` i `/mui` a v `fe-angular`.
