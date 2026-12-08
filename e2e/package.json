@@ -1,0 +1,17 @@
+{
+  "name": "fe-demos-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "End-to-end testy (Playwright) backendu a obou frontendu",
+  "scripts": {
+    "test": "playwright test",
+    "test:react-plain": "playwright test --project=react-plain",
+    "test:react-mui": "playwright test --project=react-mui",
+    "test:angular": "playwright test --project=angular",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

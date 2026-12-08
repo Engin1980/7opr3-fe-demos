@@ -198,7 +198,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: spustit backend a oba frontendy, ověřit přihlášení, expiraci, list s hledáním a stránkováním, přidání, editaci i smazání. Doplnit kořenové README s postupem spuštění a CLAUDE.md pro celý repozitář.
   - Hotovo, když: scénář projde v `fe-react` na `/plain` i `/mui` a v `fe-angular`.
 
-- [ ] **Z2. End-to-end testy (Playwright)**
+- [x] **Z2. End-to-end testy (Playwright)**
   - Cíl: automaticky ověřit skutečnou spolupráci backendu a frontendů (cookie, hlavička, CORS).
   - Popis: samostatná složka `e2e` s Playwright testy proti běžícímu backendu s dummy daty. Jedna sada scénářů se spouští proti `fe-react` na `/plain` i `/mui` a proti `fe-angular`. Scénář: přihlášení speciálním uživatelem, hledání, stránkování, přidání, editace, smazání s potvrzením, odhlášení. Expirace se ověří s krátkou platností JWT nastavenou pro test v application.properties (např. samostatný profil). Dokumentovat spuštění v README.
   - Hotovo, když: scénáře projdou na všech třech frontendových cestách.
