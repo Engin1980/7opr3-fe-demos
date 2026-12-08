@@ -125,7 +125,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
 
 ## Frontend React (fe-react)
 
-- [ ] **R1. Založení projektu a architektura**
+- [x] **R1. Založení projektu a architektura**
   - Cíl: spustitelná kostra s vrstvami.
   - Popis: vite + React + TypeScript, TanStack Query a TanStack Router (nebo React Router), složky `model`, `api`, `services/hooks`, `ui/plain`, `ui/mui`, `pages`, `routes`. URL backendu v konfiguraci vite (env pro vite je u FE povolená, backend se jí netýká).
   - Hotovo, když: `npm run dev` zobrazí prázdnou aplikaci a routy `/plain` a `/mui`.
