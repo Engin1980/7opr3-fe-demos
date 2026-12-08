@@ -169,7 +169,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: HTTP interceptor (`withCredentials`, hlavička `Authorization: Bearer` z cookie), AuthService, čtení expirace z JWT, automatické odhlášení po expiraci, reakce na 401, route guard.
   - Hotovo, když: přihlášení, odhlášení a automatické odhlášení fungují.
 
-- [ ] **A3. Služba a model filmů**
+- [x] **A3. Služba a model filmů**
   - Cíl: datová vrstva pro filmy.
   - Popis: typy, MovieService (list s parametry, vytvoření, úprava, smazání).
   - Hotovo, když: služba funguje proti běžícímu backendu.
