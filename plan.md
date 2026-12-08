@@ -150,7 +150,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: implementovat stejná rozhraní komponent z `ui/mui` (MUI Table, TextField, Dialog, Pagination, AppBar), stránky sdílené nebo jen přepnuté podle větve routeru. Styly obou větví se nesmí ovlivňovat.
   - Hotovo, když: všechny funkce fungují na `/mui` a vzhled `/plain` je beze změny.
 
-- [ ] **R6. Dokončení React**
+- [x] **R6. Dokončení React**
   - Cíl: ověřený a popsaný projekt.
   - Popis: povinné testy ve dvou úrovních (Vitest + React Testing Library, HTTP mockované přes MSW), lint, README podle požadavků v části "README frontendů" (včetně popisu architektury).
     - Úroveň 1, datová a auth vrstva: čtení JWT z cookie a hlavička `Authorization`, automatické odhlášení po expiraci (fake timery), reakce na 401, sestavení parametrů listu (`contains-pattern`, `sort-column`, `page-index`, `page-size`).

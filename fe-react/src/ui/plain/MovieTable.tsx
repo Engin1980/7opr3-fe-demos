@@ -73,15 +73,21 @@ export function MovieTable({
               <td>{m.addedByLogin}</td>
               <td>
                 <div className="p-actions">
-                  <button type="button" className="p-btn p-btn-small" onClick={() => onEdit(m)}>
-                    Upravit<span className="visually-hidden"> {m.title}</span>
+                  <button
+                    type="button"
+                    className="p-btn p-btn-small"
+                    aria-label={`Upravit ${m.title}`}
+                    onClick={() => onEdit(m)}
+                  >
+                    Upravit
                   </button>
                   <button
                     type="button"
                     className="p-btn p-btn-small p-btn-danger"
+                    aria-label={`Smazat ${m.title}`}
                     onClick={() => onDelete(m)}
                   >
-                    Smazat<span className="visually-hidden"> {m.title}</span>
+                    Smazat
                   </button>
                 </div>
               </td>

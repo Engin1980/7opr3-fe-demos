@@ -241,13 +241,3 @@
 .p-notification-error {
   border-left-color: var(--p-danger);
 }
-
-/* Text jen pro čtečky obrazovky (např. "Upravit <název filmu>") */
-.plain-ui .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
