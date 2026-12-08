@@ -1,0 +1,172 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní movie-form-dialog.component.ts, ale bez Angular Material
+// (MatDialog, MatFormField, MatInput, MatButton nahrazeny nativním <dialog> a prvky ze styles).
+// Jeden formulář pro přidání i úpravu. Místo MatDialog.open() se komponenta vykresluje
+// podmíněně ve stránce (@if (formState())) a výsledek hlásí výstupem `closed`
+// (true = uloženo, false = zrušeno).
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { integerValidator, validationMessage } from '../core/validators';
+import { ApiError, errorMessage } from '../model/api-error';
+import { Movie, MovieInput } from '../model/movie';
+
+@Component({
+  selector: 'app-movie-form-dialog',
+  imports: [ReactiveFormsModule],
+  template: `
+    <dialog #dialog aria-labelledby="movie-form-title" (cancel)="onNativeCancel($event)">
+      <h2 id="movie-form-title">{{ movie() ? 'Upravit film' : 'Přidat film' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="title">Název</label>
+          <input
+            id="title"
+            class="input"
+            formControlName="title"
+            autofocus
+            [attr.aria-invalid]="form.controls.title.touched && form.controls.title.invalid"
+          />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <span class="error">{{ message(form.controls.title, 'Název') }}</span>
+          }
+        </div>
+        <div class="field">
+          <label for="releaseYear">Rok vydání</label>
+          <input
+            id="releaseYear"
+            class="input"
+            type="number"
+            formControlName="releaseYear"
+            [attr.aria-invalid]="form.controls.releaseYear.touched && form.controls.releaseYear.invalid"
+          />
+          @if (form.controls.releaseYear.touched && form.controls.releaseYear.invalid) {
+            <span class="error">{{ message(form.controls.releaseYear, 'Rok') }}</span>
+          }
+        </div>
+        <div class="field">
+          <label for="rating">Hodnocení (0–5)</label>
+          <input
+            id="rating"
+            class="input"
+            type="number"
+            formControlName="rating"
+            [attr.aria-invalid]="form.controls.rating.touched && form.controls.rating.invalid"
+          />
+          @if (form.controls.rating.touched && form.controls.rating.invalid) {
+            <span class="error">{{ message(form.controls.rating, 'Hodnocení') }}</span>
+          }
+        </div>
+        @if (formError(); as error) {
+          <p role="alert" class="error">{{ error }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="btn" (click)="closed.emit(false)">Zrušit</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? 'Ukládám…' : 'Uložit' }}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  `,
+  styles: `
+    dialog { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; width: min(28rem, 92vw); color: var(--text); }
+    dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+    h2 { margin-top: 0; font-size: 1.125rem; }
+    .actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+  `,
+})
+export class MovieFormDialogComponent implements OnInit, AfterViewInit, OnDestroy {
+  /** null = přidání nového filmu, jinak editace daného filmu (stejný formulář). */
+  readonly movie = input<Movie | null>(null);
+  /** Uložení provádí volající (stránka); dialog jen zobrazí průběh a chyby. */
+  readonly save = input.required<(input: MovieInput) => Observable<unknown>>();
+  readonly closed = output<boolean>();
+
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  protected readonly submitting = signal(false);
+  protected readonly formError = signal<string | null>(null);
+  protected readonly message = validationMessage;
+
+  // Vstupy (`movie`) nejsou v době inicializace polí k dispozici, proto se formulář vytvoří
+  // s výchozími hodnotami a při editaci se předvyplní v ngOnInit.
+  protected readonly form = this.fb.group({
+    title: ['', [Validators.required, Validators.maxLength(200)]],
+    releaseYear: [
+      new Date().getFullYear() as number | null,
+      [Validators.required, integerValidator, Validators.min(1888), Validators.max(2100)],
+    ],
+    rating: [3 as number | null, [Validators.required, integerValidator, Validators.min(0), Validators.max(5)]],
+  });
+
+  ngOnInit(): void {
+    const movie = this.movie();
+    if (movie) {
+      this.form.setValue({
+        title: movie.title,
+        releaseYear: movie.releaseYear,
+        rating: movie.rating,
+      });
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.dialog().nativeElement.showModal();
+  }
+
+  ngOnDestroy(): void {
+    this.dialog().nativeElement.close();
+  }
+
+  protected onNativeCancel(event: Event): void {
+    event.preventDefault(); // zavření řídí stránka
+    this.closed.emit(false);
+  }
+
+  protected submit(): void {
+    if (this.submitting()) return; // ochrana proti dvojímu odeslání
+    this.form.markAllAsTouched();
+    if (this.form.invalid) return;
+
+    const value = this.form.getRawValue();
+    this.submitting.set(true);
+    this.formError.set(null);
+    this.save()({
+      title: value.title.trim(),
+      releaseYear: Number(value.releaseYear),
+      rating: Number(value.rating),
+    }).subscribe({
+      next: () => this.closed.emit(true),
+      error: (error: unknown) => {
+        this.submitting.set(false);
+        this.showError(error);
+      },
+    });
+  }
+
+  /** Chyby polí z backendu (400) se zobrazí u polí, ostatní chyby jako obecná hláška. */
+  private showError(error: unknown): void {
+    if (error instanceof ApiError && Object.keys(error.fieldErrors).length > 0) {
+      for (const [field, text] of Object.entries(error.fieldErrors)) {
+        const control = this.form.get(field);
+        control?.setErrors({ server: text });
+        control?.markAsTouched();
+      }
+    } else {
+      this.formError.set(errorMessage(error));
+    }
+  }
+}

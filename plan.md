@@ -179,7 +179,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: přihlašovací stránka, layout, tabulka filmů (MatTable, MatPaginator, řazení, hledání), jeden dialog/formulář pro přidání i editaci, potvrzovací dialog mazání. Stejná struktura komponent jako v Reactu.
   - Hotovo, když: všechny funkce z části "Frontendy - obecně" fungují.
 
-- [ ] **A5. Soubory `.plain.txt`**
+- [x] **A5. Soubory `.plain.txt`**
   - Cíl: srovnatelný kód bez Angular Material ke každé komponentě.
   - Popis: vedle každé komponenty vytvořit `<název>.component.plain.txt` s funkčně ekvivalentním kódem (nativní HTML prvky a vlastní CSS). Soubory nejsou součástí buildu ani routingu a není třeba je renderovat. Při změně komponenty je aktualizovat.
   - Hotovo, když: každá komponenta s Material prvky má svůj `.plain.txt`.

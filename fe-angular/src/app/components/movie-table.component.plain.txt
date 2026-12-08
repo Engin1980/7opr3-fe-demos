@@ -1,0 +1,132 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní movie-table.component.ts, ale bez Angular Material
+// (MatTable, MatSort, MatProgressSpinner nahrazeny <table>, tlačítky v hlavičce a textem).
+// Řazení: klik na hlavičku nového sloupce řadí vzestupně, opakovaný klik přepíná směr
+// (MatSort dělá totéž díky matSortDisableClear).
+import { Component, input, output } from '@angular/core';
+import { Movie, MovieSortColumn, SortDirection } from '../model/movie';
+
+export type TableStatus = 'loading' | 'error' | 'ready';
+
+/** Tabulka filmů se stavy načítání, chyby a prázdného seznamu; řazení je na serveru. */
+@Component({
+  selector: 'app-movie-table',
+  template: `
+    @switch (status()) {
+      @case ('loading') {
+        <div class="state" role="status">Načítání…</div>
+      }
+      @case ('error') {
+        <div class="state" role="alert">
+          <p class="error">{{ errorMessage() ?? 'Seznam se nepodařilo načíst.' }}</p>
+          <button type="button" class="btn" (click)="retry.emit()">Zkusit znovu</button>
+        </div>
+      }
+      @default {
+        <div class="wrap" [attr.aria-busy]="refreshing()" [class.refreshing]="refreshing()">
+          <table>
+            <thead>
+              <tr>
+                @for (column of columns; track column.key) {
+                  <th scope="col" [attr.aria-sort]="ariaSort(column.key)">
+                    <button type="button" class="sort" (click)="sortBy(column.key)">
+                      {{ column.label }}{{ arrow(column.key) }}
+                    </button>
+                  </th>
+                }
+                <th scope="col">Akce</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of movies(); track m.id) {
+                <tr>
+                  <td>{{ m.title }}</td>
+                  <td>{{ m.releaseYear }}</td>
+                  <td>{{ m.rating }} / 5</td>
+                  <td>{{ m.addedAt }}</td>
+                  <td>{{ m.addedByLogin }}</td>
+                  <td class="actions">
+                    <button
+                      type="button"
+                      class="btn btn-small"
+                      [attr.aria-label]="'Upravit ' + m.title"
+                      (click)="edit.emit(m)"
+                    >
+                      Upravit
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-small btn-danger"
+                      [attr.aria-label]="'Smazat ' + m.title"
+                      (click)="remove.emit(m)"
+                    >
+                      Smazat
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td class="empty" [attr.colspan]="columns.length + 1">
+                    Žádné filmy neodpovídají hledání.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  `,
+  styles: `
+    .wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .refreshing { opacity: 0.6; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.625rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    tbody tr:last-child td { border-bottom: none; }
+    .sort { font: inherit; font-weight: 700; background: none; border: none; padding: 0; cursor: pointer; color: inherit; }
+    .state { padding: 2rem; text-align: center; color: var(--muted); }
+    .empty { padding: 2rem; text-align: center; }
+    .actions { white-space: nowrap; display: flex; gap: 0.5rem; }
+  `,
+})
+export class MovieTableComponent {
+  readonly status = input.required<TableStatus>();
+  readonly movies = input.required<Movie[]>();
+  readonly errorMessage = input<string | undefined>();
+  readonly sort = input.required<{ column: MovieSortColumn; direction: SortDirection }>();
+  /** Probíhá načítání další stránky nebo nového hledání (stará data jsou zatím vidět). */
+  readonly refreshing = input(false);
+
+  readonly sortChange = output<{ column: MovieSortColumn; direction: SortDirection }>();
+  readonly edit = output<Movie>();
+  readonly remove = output<Movie>();
+  readonly retry = output<void>();
+
+  protected readonly columns: { key: MovieSortColumn; label: string }[] = [
+    { key: 'title', label: 'Název' },
+    { key: 'releaseYear', label: 'Rok' },
+    { key: 'rating', label: 'Hodnocení' },
+    { key: 'addedAt', label: 'Přidáno' },
+    { key: 'addedBy', label: 'Přidal' },
+  ];
+
+  protected sortBy(column: MovieSortColumn): void {
+    const current = this.sort();
+    this.sortChange.emit({
+      column,
+      direction: current.column === column && current.direction === 'asc' ? 'desc' : 'asc',
+    });
+  }
+
+  protected ariaSort(column: MovieSortColumn): 'ascending' | 'descending' | 'none' {
+    const current = this.sort();
+    if (current.column !== column) return 'none';
+    return current.direction === 'asc' ? 'ascending' : 'descending';
+  }
+
+  protected arrow(column: MovieSortColumn): string {
+    const current = this.sort();
+    if (current.column !== column) return '';
+    return current.direction === 'asc' ? ' ▲' : ' ▼';
+  }
+}

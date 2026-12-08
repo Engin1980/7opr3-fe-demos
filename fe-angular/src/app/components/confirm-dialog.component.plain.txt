@@ -1,0 +1,51 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní confirm-dialog.component.ts, ale bez Angular Material (MatDialog).
+// Místo MatDialog.open() se komponenta vykresluje podmíněně přímo ve stránce
+// (@if (deleteTarget())) a nahlašuje výsledek přes výstupy `confirmed` a `cancelled`.
+// Nativní <dialog> + showModal() zajistí focus trap, zavření klávesou Esc a znepřístupnění pozadí.
+import { AfterViewInit, Component, ElementRef, OnDestroy, input, output, viewChild } from '@angular/core';
+
+@Component({
+  selector: 'app-confirm-dialog',
+  template: `
+    <dialog #dialog aria-labelledby="confirm-title" (cancel)="onNativeCancel($event)">
+      <h2 id="confirm-title">{{ title() }}</h2>
+      <p>{{ message() }}</p>
+      <div class="actions">
+        <!-- autofocus na bezpečné akci: nechtěné Enter nesmaže záznam -->
+        <button type="button" class="btn" autofocus (click)="cancelled.emit()">{{ cancelLabel() }}</button>
+        <button type="button" class="btn btn-danger" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
+      </div>
+    </dialog>
+  `,
+  styles: `
+    dialog { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; width: min(28rem, 92vw); color: var(--text); }
+    dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+    h2 { margin-top: 0; font-size: 1.125rem; }
+    .actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+  `,
+})
+export class ConfirmDialogComponent implements AfterViewInit, OnDestroy {
+  readonly title = input.required<string>();
+  readonly message = input.required<string>();
+  readonly confirmLabel = input('Smazat');
+  readonly cancelLabel = input('Zrušit');
+
+  readonly confirmed = output<void>();
+  readonly cancelled = output<void>();
+
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  ngAfterViewInit(): void {
+    this.dialog().nativeElement.showModal();
+  }
+
+  ngOnDestroy(): void {
+    this.dialog().nativeElement.close();
+  }
+
+  protected onNativeCancel(event: Event): void {
+    event.preventDefault(); // zavření řídí stránka
+    this.cancelled.emit();
+  }
+}

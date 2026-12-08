@@ -1,0 +1,53 @@
+/*
+ * PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem): globální styly bez Angular Material.
+ * Nahrazuje src/styles.css + material-theme.scss. Třídy .btn, .field, .input a .error
+ * používají plain varianty komponent (*.component.plain.txt).
+ */
+:root {
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --text: #1f2430;
+  --muted: #5f6877;
+  --border: #d5d9e0;
+  --primary: #2457d6;
+  --primary-text: #fff;
+  --danger: #c0392b;
+  --success: #1e7e4a;
+  --warning: #9a6700;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+}
+
+.btn {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn:focus-visible, .input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-text); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-small { padding: 0.25rem 0.625rem; font-size: 0.875rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.field label { font-weight: 600; }
+.input {
+  font: inherit;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+}
+.input[aria-invalid='true'] { border-color: var(--danger); }
+.error { color: var(--danger); font-size: 0.875rem; }

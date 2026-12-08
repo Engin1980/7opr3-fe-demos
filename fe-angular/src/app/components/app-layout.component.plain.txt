@@ -1,0 +1,37 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní app-layout.component.ts, ale bez Angular Material
+// (MatToolbar a MatButton nahrazeny <header> a <button class="btn">).
+import { Component, input, output } from '@angular/core';
+
+/** Rám stránky: hlavička s názvem, přihlášeným uživatelem a odhlášením + obsah stránky. */
+@Component({
+  selector: 'app-layout',
+  template: `
+    <header class="header">
+      <h1 class="title">{{ title() }}</h1>
+      @if (userLogin(); as login) {
+        <span>Přihlášen: {{ login }}</span>
+        <button type="button" class="btn logout" (click)="logout.emit()">Odhlásit</button>
+      }
+    </header>
+    <main class="content"><ng-content /></main>
+  `,
+  styles: `
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .title { flex: 1; font-size: 1.25rem; margin: 0; font-weight: 500; }
+    .content { max-width: 1024px; margin: 0 auto; padding: 24px; }
+  `,
+})
+export class AppLayoutComponent {
+  readonly title = input.required<string>();
+  /** Login přihlášeného uživatele (null na přihlašovací stránce). */
+  readonly userLogin = input<string | null>(null);
+  readonly logout = output<void>();
+}

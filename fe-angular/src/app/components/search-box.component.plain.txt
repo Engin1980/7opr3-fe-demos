@@ -1,0 +1,33 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní search-box.component.ts, ale bez Angular Material
+// (MatFormField + MatInput nahrazeny <label> a <input class="input">).
+import { Component, input, model } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+let nextId = 0;
+
+@Component({
+  selector: 'app-search-box',
+  imports: [FormsModule],
+  template: `
+    <div class="field">
+      <label [for]="id">{{ label() }}</label>
+      <input
+        [id]="id"
+        class="input"
+        type="search"
+        [ngModel]="value()"
+        (ngModelChange)="value.set($event)"
+      />
+    </div>
+  `,
+  styles: `
+    .field { margin: 0; min-width: 14rem; }
+  `,
+})
+export class SearchBoxComponent {
+  protected readonly id = `search-box-${nextId++}`;
+  readonly label = input.required<string>();
+  /** Obousměrná vazba: [(value)]. */
+  readonly value = model('');
+}

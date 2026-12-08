@@ -1,0 +1,67 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní notification.service.ts, ale bez Angular Material (MatSnackBar):
+// služba drží seznam zpráv ve signálu a zprávy vykresluje komponenta <app-notifications />,
+// kterou je potřeba vložit do šablony kořenové komponenty (app.ts): `<router-outlet /><app-notifications />`.
+// Rozhraní služby (notify(severity, message)) je stejné, takže ostatní kód se nemění.
+//
+// ===== notification.service.ts =====
+import { Injectable, signal } from '@angular/core';
+import { NotificationSeverity } from '../model/notification';
+
+export interface AppNotification {
+  id: number;
+  severity: NotificationSeverity;
+  message: string;
+}
+
+/** Jednotné zobrazování zpráv uživateli (úspěch, chyba, ...). */
+@Injectable({ providedIn: 'root' })
+export class NotificationService {
+  private nextId = 1;
+  private readonly itemsSignal = signal<AppNotification[]>([]);
+  readonly items = this.itemsSignal.asReadonly();
+
+  notify(severity: NotificationSeverity, message: string): void {
+    const id = this.nextId++;
+    this.itemsSignal.update((items) => [...items, { id, severity, message }]);
+    setTimeout(() => this.dismiss(id), severity === 'error' ? 8000 : 5000);
+  }
+
+  dismiss(id: number): void {
+    this.itemsSignal.update((items) => items.filter((n) => n.id !== id));
+  }
+}
+
+// ===== components/notifications.component.ts =====
+import { Component, inject } from '@angular/core';
+import { NotificationService } from '../services/notification.service';
+
+@Component({
+  selector: 'app-notifications',
+  template: `
+    <div class="notifications" aria-live="polite">
+      @for (n of notifications.items(); track n.id) {
+        <div class="notification" [class]="'notification ' + n.severity" role="status">
+          <span>{{ n.message }}</span>
+          <button type="button" class="btn btn-small" aria-label="Zavřít zprávu" (click)="notifications.dismiss(n.id)">
+            ×
+          </button>
+        </div>
+      }
+    </div>
+  `,
+  styles: `
+    .notifications { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem; z-index: 1000; }
+    .notification {
+      display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem;
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 6px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); max-width: 24rem;
+    }
+    .success { border-left-color: var(--success); }
+    .warning { border-left-color: var(--warning); }
+    .error { border-left-color: var(--danger); }
+  `,
+})
+export class NotificationsComponent {
+  protected readonly notifications = inject(NotificationService);
+}

@@ -1,0 +1,81 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní login-form.component.ts, ale bez Angular Material
+// (MatCard, MatFormField, MatInput, MatButton nahrazeny nativními prvky a třídami ze styles).
+import { Component, inject, input, output } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LoginRequest } from '../model/auth';
+
+@Component({
+  selector: 'app-login-form',
+  imports: [ReactiveFormsModule],
+  template: `
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Přihlášení</h2>
+      <div class="field">
+        <label for="login">Login</label>
+        <input
+          id="login"
+          class="input"
+          formControlName="login"
+          autocomplete="username"
+          [attr.aria-invalid]="form.controls.login.touched && form.controls.login.invalid"
+        />
+        @if (form.controls.login.touched && form.controls.login.invalid) {
+          <span class="error">Zadejte login.</span>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Heslo</label>
+        <input
+          id="password"
+          class="input"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="error">Zadejte heslo.</span>
+        }
+      </div>
+      @if (error(); as message) {
+        <p role="alert" class="error">{{ message }}</p>
+      }
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Přihlašuji…' : 'Přihlásit' }}
+      </button>
+    </form>
+  `,
+  styles: `
+    .card {
+      max-width: 22rem;
+      margin: 4rem auto;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    h2 { margin-top: 0; }
+  `,
+})
+export class LoginFormComponent {
+  private readonly fb = inject(NonNullableFormBuilder);
+
+  readonly submitting = input(false);
+  /** Obecná chyba přihlášení (např. špatné heslo). */
+  readonly error = input<string | null>(null);
+  readonly submitted = output<LoginRequest>();
+
+  protected readonly form = this.fb.group({
+    login: ['', Validators.required],
+    password: ['', Validators.required],
+  });
+
+  protected submit(): void {
+    if (this.submitting()) return;
+    this.form.markAllAsTouched();
+    if (this.form.invalid) return;
+    const { login, password } = this.form.getRawValue();
+    this.submitted.emit({ login: login.trim(), password });
+  }
+}

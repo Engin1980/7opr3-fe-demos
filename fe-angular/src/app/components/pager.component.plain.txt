@@ -1,0 +1,71 @@
+// PLAIN VARIANTA (jen k prohlížení, nezpracovává se Angularem).
+// Funkčně ekvivalentní pager.component.ts, ale bez Angular Material
+// (MatPaginator a CzechPaginatorIntl nahrazeny <select> a tlačítky).
+// Stránkování je číslované od 0 stejně jako backend.
+import { Component, computed, input, output } from '@angular/core';
+
+let nextId = 0;
+
+@Component({
+  selector: 'app-pager',
+  template: `
+    <nav class="pager" aria-label="Stránkování">
+      <label [for]="id">Na stránku</label>
+      <select [id]="id" class="input" [value]="pageSize()" (change)="sizeChanged($event)">
+        @for (option of pageSizeOptions(); track option) {
+          <option [value]="option" [selected]="option === pageSize()">{{ option }}</option>
+        }
+      </select>
+      <span>{{ range() }}</span>
+      <button type="button" class="btn" [disabled]="pageIndex() <= 0" (click)="pageChange.emit(pageIndex() - 1)">
+        Předchozí
+      </button>
+      <span>Strana {{ pageIndex() + 1 }} / {{ totalPages() }}</span>
+      <button
+        type="button"
+        class="btn"
+        [disabled]="pageIndex() + 1 >= totalPages()"
+        (click)="pageChange.emit(pageIndex() + 1)"
+      >
+        Další
+      </button>
+    </nav>
+  `,
+  styles: `
+    .pager {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+  `,
+})
+export class PagerComponent {
+  protected readonly id = `pager-size-${nextId++}`;
+
+  readonly pageIndex = input.required<number>();
+  readonly pageSize = input.required<number>();
+  readonly totalItems = input.required<number>();
+  readonly pageSizeOptions = input.required<readonly number[]>();
+
+  readonly pageChange = output<number>();
+  readonly pageSizeChange = output<number>();
+
+  protected readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.totalItems() / this.pageSize())),
+  );
+
+  protected readonly range = computed(() => {
+    const total = this.totalItems();
+    if (total === 0) return '0 z 0';
+    const start = this.pageIndex() * this.pageSize();
+    return `${start + 1}–${Math.min(start + this.pageSize(), total)} z ${total}`;
+  });
+
+  protected sizeChanged(event: Event): void {
+    this.pageSizeChange.emit(Number((event.target as HTMLSelectElement).value));
+  }
+}
