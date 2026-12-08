@@ -174,7 +174,7 @@ Každý frontend (`fe-react`, `fe-angular`) má v kořeni svého projektu `READM
   - Popis: typy, MovieService (list s parametry, vytvoření, úprava, smazání).
   - Hotovo, když: služba funguje proti běžícímu backendu.
 
-- [ ] **A4. UI s Angular Material**
+- [x] **A4. UI s Angular Material**
   - Cíl: kompletní aplikace.
   - Popis: přihlašovací stránka, layout, tabulka filmů (MatTable, MatPaginator, řazení, hledání), jeden dialog/formulář pro přidání i editaci, potvrzovací dialog mazání. Stejná struktura komponent jako v Reactu.
   - Hotovo, když: všechny funkce z části "Frontendy - obecně" fungují.
